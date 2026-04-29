@@ -1,0 +1,1333 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>OPC 信用体系 · Product Deck</title>
+
+<script>
+  if (window.location.search.indexOf('print-pdf') !== -1) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.type = 'text/css';
+    link.href = 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/print/pdf.min.css';
+    document.head.appendChild(link);
+  }
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/theme/white.min.css" id="theme">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --clay-cream: #ffffff;
+    --clay-oat: #e0e2e6;
+    --clay-oat-light: #f8fafc;
+    --clay-black: #000000;
+    --clay-warm-silver: #9f9b93;
+    --clay-warm-charcoal: #55534e;
+    --clay-dark-charcoal: #333333;
+    --matcha-300: #dbeafe;
+    --matcha-600: #1b61c9;
+    --matcha-800: #181d26;
+    --slushie-500: #38bdf8;
+    --slushie-800: #0369a1;
+    --lemon-400: #fbbf24;
+    --lemon-500: #f59e0b;
+    --lemon-700: #b45309;
+    --lemon-800: #78350f;
+    --ube-300: #bfdbfe;
+    --ube-800: #1b61c9;
+    --ube-900: #01418d;
+    --pomegranate-400: #64748b;
+    --blueberry-800: #01418d;
+    --clay-shadow: rgba(15,23,42,0.04) 0px 1px 2px, rgba(15,23,42,0.03) 0px 0px 0px 1px;
+    --hard-offset: rgba(45,127,249,0.08) 0px 1px 3px, rgba(15,48,106,0.04) 0px 0px 20px;
+  }
+
+  html, body {
+    background: var(--clay-cream);
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+    font-feature-settings: "ss01", "ss03";
+  }
+  .reveal {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+    font-size: 22px;
+    color: var(--clay-black);
+    background: var(--clay-cream);
+  }
+  .reveal .slides { text-align: left; }
+  .reveal .slides section {
+    padding: 40px 56px;
+    height: 100%;
+    box-sizing: border-box;
+  }
+  .reveal h1, .reveal h2, .reveal h3 {
+    color: var(--clay-black);
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: -0.4px;
+    line-height: 1.1;
+  }
+  .reveal h2 { font-size: 28px; }
+  .reveal h3 { font-size: 18px; }
+  .reveal p { line-height: 1.55; color: var(--clay-warm-charcoal); }
+  .reveal .progress { color: var(--matcha-600); height: 3px; }
+
+  .label {
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.08px;
+    color: var(--clay-warm-charcoal);
+  }
+  .slide-header { margin-bottom: 24px; }
+  .slide-header .label { display: block; margin-bottom: 6px; }
+  .slide-footer {
+    position: absolute;
+    bottom: 18px;
+    left: 56px;
+    right: 56px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: var(--clay-warm-silver);
+  }
+
+  .clay-card {
+    background: #fff;
+    border: 1px solid var(--clay-oat);
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: var(--clay-shadow);
+  }
+  .clay-card-dashed {
+    background: #fff;
+    border: 1px dashed var(--clay-oat);
+    border-radius: 16px;
+    padding: 20px 24px;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    background: var(--clay-oat-light);
+    color: var(--clay-warm-charcoal);
+    border: 1px solid var(--clay-oat);
+  }
+  .tag.matcha     { background: var(--matcha-300);  color: var(--matcha-800); border-color: var(--matcha-600); }
+  .tag.slushie    { background: var(--slushie-500); color: #003a4a;           border-color: var(--slushie-800); }
+  .tag.lemon      { background: var(--lemon-400);   color: var(--lemon-800);  border-color: var(--lemon-700); }
+  .tag.ube        { background: var(--ube-300);     color: var(--ube-900);    border-color: var(--ube-800); }
+  .tag.pomegranate{ background: #e2e8f0;            color: #1e293b;           border-color: #94a3b8; }
+
+  .section-matcha { background: var(--matcha-800); color: #fff; }
+  .section-matcha h1, .section-matcha h2, .section-matcha h3 { color: #fff; }
+  .section-matcha p { color: var(--matcha-300); }
+
+  .mono { font-family: 'Space Mono', monospace; font-size: 0.92em; }
+
+  @media print {
+    @page { margin: 0; }
+    body { margin: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .reveal .slides section { position: relative !important; overflow: visible !important; }
+    .reveal .slide-number { display: none !important; }
+    .reveal .controls { display: none !important; }
+    .reveal .progress { display: none !important; }
+    .reveal * { box-shadow: none !important; }
+    .reveal .slides section .slide-footer {
+      position: absolute !important;
+      bottom: 18px !important;
+      left: 56px !important;
+      right: 56px !important;
+      display: flex !important;
+      z-index: 10 !important;
+    }
+    .reveal .slides section .stage-nav-row { min-height: 52px !important; }
+  }
+  .reveal.print-pdf .slides section {
+    position: relative !important;
+    height: 100% !important;
+    overflow: visible !important;
+  }
+  .reveal.print-pdf .pdf-page { overflow: visible !important; }
+  .reveal.print-pdf .slide-number,
+  .reveal.print-pdf .controls,
+  .reveal.print-pdf .progress { display: none !important; }
+  .reveal.print-pdf * { box-shadow: none !important; }
+  .reveal.print-pdf .slides section .slide-footer,
+  .reveal.print-pdf .slides section > .slide-footer {
+    position: absolute !important;
+    bottom: 18px !important;
+    left: 56px !important;
+    right: 56px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 11px !important;
+    color: var(--clay-warm-silver) !important;
+    z-index: 100 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .reveal.print-pdf .slides section .stage-nav-row { min-height: 52px !important; }
+
+  /* Hide reveal.js up/down navigation buttons — vertical sub-slides should be navigated via stepper chips only */
+  .reveal .controls .navigate-down,
+  .reveal .controls .navigate-up { display: none !important; }
+
+  /* Hover feedback on stepper chips */
+  .stage-nav-row a:hover { filter: brightness(0.95); }
+
+  /* Architecture slide · spotlight hover interactivity */
+  #c-chain, #label-default, #label-urgent, #label-premium, #label-tail { cursor: help; }
+  #architecture svg .arch-fadable { transition: opacity 0.25s ease-out; opacity: 1; }
+  /* When a hover target activates spotlight, fade everything; spotlit elements stay full opacity */
+  #architecture[data-spotlight="on"] svg .arch-fadable { opacity: 0.15; }
+  #architecture[data-spotlight="on"] svg .arch-spotlight { opacity: 1 !important; }
+</style>
+</head>
+
+<body>
+
+<div class="reveal">
+  <div class="slides">
+
+    <!-- ============ 1 · COVER ============ -->
+    <section data-background-color="#ffffff" id="cover" style="background:#ffffff;color:#0f172a;">
+      <div style="min-height:624px;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;padding-top:8px;">
+
+        <div style="padding-top:4px;">
+          <div style="font-size:22px;font-weight:700;color:#0f172a;letter-spacing:-0.6px;display:inline-flex;align-items:center;gap:10px;">
+            <span style="display:inline-flex;width:28px;height:28px;border-radius:8px;background:#1b61c9;color:#fff;align-items:center;justify-content:center;font-size:14px;font-weight:700;letter-spacing:0;">T</span>
+            Tavern · 众包运营
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:500;color:#1b61c9;letter-spacing:0.02em;margin-bottom:20px;">C + A 组合机制 · 多维独立评分 · 分阶段启用</div>
+          <h1 style="color:#0f172a;font-size:88px;letter-spacing:-3.5px;line-height:0.95;margin:0 0 24px 0;font-weight:600;">OPC 信用体系</h1>
+          <p style="color:#475569;font-size:22px;line-height:1.5;max-width:920px;margin:0;font-weight:400;">
+            用「<b style="color:#0f172a;font-weight:600;">等级解锁</b>+<b style="color:#0f172a;font-weight:600;">标签定向过滤</b>」的正交组合，把 OPC 的综合水位和项目的定向门槛拆成两条独立链路。
+          </p>
+        </div>
+
+        <div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#e2e8f0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;margin-bottom:14px;">
+            <div style="background:#fff;padding:18px 24px 18px 0;">
+              <div style="font-size:12px;color:#94a3b8;font-weight:500;margin-bottom:6px;">独立维度 <span style="opacity:0.75;">· 多维评分</span></div>
+              <div style="font-size:30px;font-weight:600;color:#0f172a;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1.1;">4<span style="color:#94a3b8;font-weight:400;font-size:20px;"> 维</span></div>
+              <div style="font-size:11px;color:#1b61c9;font-weight:500;margin-top:4px;">质量·时效·可靠·满意</div>
+            </div>
+            <div style="background:#fff;padding:18px 24px;">
+              <div style="font-size:12px;color:#94a3b8;font-weight:500;margin-bottom:6px;">等级 <span style="opacity:0.75;">· 信任分阶</span></div>
+              <div style="font-size:30px;font-weight:600;color:#0f172a;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1.1;">4<span style="color:#94a3b8;font-weight:400;font-size:20px;"> 级</span></div>
+              <div style="font-size:11px;color:#1b61c9;font-weight:500;margin-top:4px;">观察→见习→正式→精英</div>
+            </div>
+            <div style="background:#fff;padding:18px 24px;">
+              <div style="font-size:12px;color:#94a3b8;font-weight:500;margin-bottom:6px;">项目标签 <span style="opacity:0.75;">· 定向门槛</span></div>
+              <div style="font-size:30px;font-weight:600;color:#0f172a;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1.1;">4<span style="color:#94a3b8;font-weight:400;font-size:20px;"> 标签</span></div>
+              <div style="font-size:11px;color:#1b61c9;font-weight:500;margin-top:4px;">普通·紧急·精品·长尾</div>
+            </div>
+            <div style="background:#fff;padding:18px 24px;">
+              <div style="font-size:12px;color:#94a3b8;font-weight:500;margin-bottom:6px;">启用路线 <span style="opacity:0.75;">· 分阶段</span></div>
+              <div style="font-size:30px;font-weight:600;color:#0f172a;letter-spacing:-0.02em;font-variant-numeric:tabular-nums;line-height:1.1;">3<span style="color:#94a3b8;font-weight:400;font-size:20px;"> 阶段</span></div>
+              <div style="font-size:11px;color:#1b61c9;font-weight:500;margin-top:4px;">Day 1 → P2 → P3</div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <span class="label" style="color:#475569;">母 PRD · docs/crowdsource-ops-prd.md §3.3</span>
+            <span style="color:#94a3b8;font-size:13px;font-variant-numeric:tabular-nums;">2026 · Draft v1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 2 · 4 个结构性缺口 ============ -->
+    <section id="why-redo">
+      <div class="slide-header">
+        <span class="label">§1 · 问题陈述</span>
+        <h2>为什么重做 PRD §3.3 信用体系</h2>
+      </div>
+
+      <div class="clay-card" style="padding:0;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:200px 1fr 1fr;background:var(--clay-oat-light);border-bottom:1px solid var(--clay-oat);">
+          <div style="padding:14px 20px;font-size:11px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">维度</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);">
+            <div style="font-size:11px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">旧 §3.3</div>
+            <div style="font-size:18px;font-weight:600;color:var(--clay-warm-charcoal);margin-top:2px;">单维一分定生死</div>
+          </div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);background:var(--matcha-300);">
+            <div style="font-size:11px;color:var(--matcha-800);font-weight:600;letter-spacing:1px;text-transform:uppercase;">新设计</div>
+            <div style="font-size:18px;font-weight:600;color:var(--matcha-800);margin-top:2px;">C + A 组合机制</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:200px 1fr 1fr;border-bottom:1px solid var(--clay-oat);">
+          <div style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--clay-black);">评分结构</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);font-size:13px;color:var(--clay-warm-charcoal);line-height:1.5;">单维 0–100 总分 + 8 条加减分；"快但糙"和"慢但精"扣同样分</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);font-size:13px;color:var(--clay-black);line-height:1.5;background:#fafdff;">4 维独立分数 + 各自阈值与窗口；问题对症</div>
+        </div>
+        <div style="display:grid;grid-template-columns:200px 1fr 1fr;border-bottom:1px solid var(--clay-oat);">
+          <div style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--clay-black);">派单影响</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);font-size:13px;color:var(--clay-warm-charcoal);line-height:1.5;">仅"限制接单"开关；OPC 做好做坏体感差不多</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);font-size:13px;color:var(--clay-black);line-height:1.5;background:#fafdff;">等级可见池 × 标签门槛 × 列表排序</div>
+        </div>
+        <div style="display:grid;grid-template-columns:200px 1fr 1fr;border-bottom:1px solid var(--clay-oat);">
+          <div style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--clay-black);">阈值校准</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);font-size:13px;color:var(--clay-warm-charcoal);line-height:1.5;">80 / 60 / 40 静态写死；冷启动时无数据验证路径</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);font-size:13px;color:var(--clay-black);line-height:1.5;background:#fafdff;">Day 1 保守值 → P2 baseline 校准 → P3 滚动百分位</div>
+        </div>
+        <div style="display:grid;grid-template-columns:200px 1fr 1fr;">
+          <div style="padding:14px 20px;font-size:13px;font-weight:600;color:var(--clay-black);">客户话语权</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);font-size:13px;color:var(--clay-warm-charcoal);line-height:1.5;">客户主观满意度不进评分；语气/态度问题无法反馈</div>
+          <div style="padding:14px 20px;border-left:1px solid var(--clay-oat);font-size:13px;color:var(--clay-black);line-height:1.5;background:#fafdff;">维度 4 客户 1–5★ + 4 层防滥用</div>
+        </div>
+      </div>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§1.1</span></div>
+    </section>
+
+    <!-- ============ 3 · 章 I · 核心机制 (chapter break) ============ -->
+    <section class="section-matcha" data-background-color="#181d26" id="chapter-core">
+      <div style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:0 56px;">
+        <span class="label" style="color:var(--matcha-300);">章 I · CORE MECHANISM</span>
+        <h2 style="font-size:56px;letter-spacing:-2px;line-height:1;margin:14px 0 30px 0;color:#fff;">核心机制</h2>
+        <div style="display:flex;flex-direction:column;gap:14px;font-size:22px;line-height:1.3;color:var(--matcha-300);max-width:920px;">
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">01</span><span>三大概念·每个概念回答一个问题</span></div>
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">02</span><span>4维度</span></div>
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">03</span><span>4等级</span></div>
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">04</span><span>4 标签</span></div>
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">05</span><span>C + A 组合机制 · 两条正交链路</span></div>
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">06</span><span>示例 · 三个 OPC 看同一个项目</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4 · 三柱设计 ============ -->
+    <section id="three-pillars">
+      <div class="slide-header">
+        <span class="label">§3.2 · 链路职责边界</span>
+        <h2>三大概念·每个概念回答一个问题</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:32px;">
+        <div class="clay-card" style="background:#ffffff;border-color:#38bdf8;padding:36px 30px;text-align:center;">
+          <h3 style="font-size:26px;margin-bottom:24px;letter-spacing:-0.4px;color:#003a4a;">维度</h3>
+          <p style="font-size:15px;line-height:1.55;color:var(--clay-warm-charcoal);margin-bottom:28px;">这个 OPC 的各项能力如何</p>
+          <div style="font-size:13px;color:var(--clay-warm-silver);font-family:'Space Mono',monospace;letter-spacing:0.5px;">质量 · 时效 · 可靠 · 满意</div>
+        </div>
+
+        <div class="clay-card" style="background:#ffffff;border-color:#f59e0b;padding:36px 30px;text-align:center;">
+          <h3 style="font-size:26px;margin-bottom:24px;letter-spacing:-0.4px;color:#78350f;">等级</h3>
+          <p style="font-size:15px;line-height:1.55;color:var(--clay-warm-charcoal);margin-bottom:28px;">这个 OPC 的综合能力到哪一级</p>
+          <div style="font-size:13px;color:var(--clay-warm-silver);font-family:'Space Mono',monospace;letter-spacing:0.5px;">L0 · L1 · L2 · L3</div>
+        </div>
+
+        <div class="clay-card" style="background:#ffffff;border-color:#1b61c9;padding:36px 30px;text-align:center;">
+          <h3 style="font-size:26px;margin-bottom:24px;letter-spacing:-0.4px;color:#01418d;">标签</h3>
+          <p style="font-size:15px;line-height:1.55;color:var(--clay-warm-charcoal);margin-bottom:28px;">这个项目对哪些 OPC 开放</p>
+          <div style="font-size:13px;color:var(--clay-warm-silver);font-family:'Space Mono',monospace;letter-spacing:0.5px;">普通 · 紧急 · 精品 · 长尾</div>
+        </div>
+      </div>
+
+      <div style="margin-top:32px;padding:20px 28px;background:#181d26;border-radius:16px;color:#fff;display:flex;align-items:center;gap:24px;">
+        <div style="font-size:32px;font-weight:600;color:#dbeafe;letter-spacing:-1px;">信任易失难建</div>
+        <div style="flex:1;font-size:14px;color:#dbeafe;line-height:1.5;">升级要"累加多个条件同时满足"<span style="color:#9f9b93;">　·　</span>降级只要"一条红线即触发"<span style="color:#9f9b93;">　·　</span>NDA / 数据安全事故立即 Level 0 不可申诉</div>
+      </div>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§3 · §5.1</span></div>
+    </section>
+
+    <!-- ============ 5 · 四维评分 ============ -->
+    <section id="pillar-1-dimensions">
+      <div class="slide-header">
+        <span class="label">§4 · 四维评分</span>
+        <h2>4维度</h2>
+      </div>
+
+      <div class="clay-card" style="padding:0;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:170px 2fr 80px 80px 80px 130px;background:var(--clay-oat-light);border-bottom:1px solid var(--clay-oat);">
+          <div style="padding:12px 16px;font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">维度</div>
+          <div style="padding:12px 16px;border-left:1px solid var(--clay-oat);font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">衡量什么 · 数据源</div>
+          <div style="padding:12px 8px;border-left:1px solid var(--clay-oat);font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;text-align:center;">红线</div>
+          <div style="padding:12px 8px;border-left:1px solid var(--clay-oat);font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;text-align:center;">L2 进阶</div>
+          <div style="padding:12px 8px;border-left:1px solid var(--clay-oat);font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;text-align:center;">L3 进阶</div>
+          <div style="padding:12px 16px;border-left:1px solid var(--clay-oat);background:var(--matcha-300);font-size:10px;color:var(--matcha-800);font-weight:600;letter-spacing:1px;text-transform:uppercase;">标签门槛</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:170px 2fr 80px 80px 80px 130px;border-bottom:1px solid var(--clay-oat);">
+          <div style="padding:14px 16px;"><div style="font-size:14px;font-weight:600;color:var(--clay-black);">1 · 交付质量</div><div style="font-size:11px;color:var(--clay-warm-silver);margin-top:2px;">Quality</div></div>
+          <div style="padding:14px 16px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">通过率 + 返工程度<br><span style="color:var(--clay-warm-silver);">Phase 4 验收 + Phase 5 客户确认 · 30 天滚动</span></div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:#b91c1c;text-align:center;font-variant-numeric:tabular-nums;">50</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:var(--clay-warm-charcoal);text-align:center;font-variant-numeric:tabular-nums;">60</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:var(--matcha-600);text-align:center;font-variant-numeric:tabular-nums;">80</div>
+          <div style="padding:14px 16px;border-left:1px solid var(--clay-oat);background:#fafdff;font-size:12px;color:var(--matcha-800);"><b>精品 ≥85</b></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:170px 2fr 80px 80px 80px 130px;border-bottom:1px solid var(--clay-oat);">
+          <div style="padding:14px 16px;"><div style="font-size:14px;font-weight:600;color:var(--clay-black);">2 · 时效</div><div style="font-size:11px;color:var(--clay-warm-silver);margin-top:2px;">Timeliness</div></div>
+          <div style="padding:14px 16px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">各阶段准时率<br><span style="color:var(--clay-warm-silver);">认领→编辑 / 方向稿 / 交付 · 30 天</span></div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:#b91c1c;text-align:center;font-variant-numeric:tabular-nums;">50</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:var(--clay-warm-charcoal);text-align:center;font-variant-numeric:tabular-nums;">60</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:var(--matcha-600);text-align:center;font-variant-numeric:tabular-nums;">80</div>
+          <div style="padding:14px 16px;border-left:1px solid var(--clay-oat);background:#fafdff;font-size:12px;color:var(--matcha-800);"><b>紧急 ≥85</b> <span style="color:var(--clay-warm-silver);font-weight:400;">A 核心</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:170px 2fr 80px 80px 80px 130px;border-bottom:1px solid var(--clay-oat);">
+          <div style="padding:14px 16px;"><div style="font-size:14px;font-weight:600;color:var(--clay-black);">3 · 可靠性</div><div style="font-size:11px;color:var(--clay-warm-silver);margin-top:2px;">Reliability</div></div>
+          <div style="padding:14px 16px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">弃单 / 违规 / 安全事故 (累计扣分)<br><span style="color:var(--clay-warm-silver);">弃单 −15 · 竞品 −30 · NDA −100 · <b>90 天</b> 窗口</span></div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:#b91c1c;text-align:center;font-variant-numeric:tabular-nums;">60</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:var(--clay-warm-charcoal);text-align:center;font-variant-numeric:tabular-nums;">70</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:var(--matcha-600);text-align:center;font-variant-numeric:tabular-nums;">90</div>
+          <div style="padding:14px 16px;border-left:1px solid var(--clay-oat);background:#fafdff;font-size:12px;color:var(--clay-warm-silver);">—</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:170px 2fr 80px 80px 80px 130px;">
+          <div style="padding:14px 16px;"><div style="font-size:14px;font-weight:600;color:var(--clay-black);">4 · 客户满意</div><div style="font-size:11px;color:var(--clay-warm-silver);margin-top:2px;">CSAT · Phase 2 入维度</div></div>
+          <div style="padding:14px 16px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">客户 1–5★ + 评语<br><span style="color:var(--clay-warm-silver);">星 ×20 · 单客户权重 ≤30% · 1–2★ 自动复核</span></div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:#b91c1c;text-align:center;font-variant-numeric:tabular-nums;">60<div style="font-size:9px;color:var(--clay-warm-silver);font-weight:400;margin-top:1px;">3.0★</div></div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:var(--clay-warm-charcoal);text-align:center;font-variant-numeric:tabular-nums;">70<div style="font-size:9px;color:var(--clay-warm-silver);font-weight:400;margin-top:1px;">3.5★</div></div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);font-size:14px;font-weight:600;color:var(--matcha-600);text-align:center;font-variant-numeric:tabular-nums;">84<div style="font-size:9px;color:var(--clay-warm-silver);font-weight:400;margin-top:1px;">4.2★</div></div>
+          <div style="padding:14px 16px;border-left:1px solid var(--clay-oat);background:#fafdff;font-size:12px;color:var(--matcha-800);"><b>精品 ≥80</b> <span style="color:var(--clay-warm-silver);font-weight:400;">4.0★</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:11px;">
+        <span class="label" style="color:var(--matcha-800);margin-right:6px;">客户评分 4 层防滥用</span>
+        <span class="tag matcha">L1 · 单客户权重 ≤30%</span>
+        <span class="tag matcha">L2 · 1–2★ 酒馆复核</span>
+        <span class="tag matcha">L3 · OPC 申诉</span>
+        <span class="tag matcha">L4 · 苛刻客户标记</span>
+      </div>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§4 · §4.5.1</span></div>
+    </section>
+
+    <!-- ============ 6 · 等级体系 (vertical journey) ============ -->
+    <section id="pillar-2-levels">
+
+      <!-- Level 0 -->
+      <section data-step="0" id="level-0">
+        <div class="slide-header">
+          <span class="label">§5 · 等级体系</span>
+          <h2>4等级</h2>
+        </div>
+
+        <div class="stage-nav-row" style="display:flex;align-items:center;gap:8px;margin:12px 0 22px 0;font-size:12px;">
+          <a href="#level-0" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--matcha-300);color:var(--matcha-800);font-weight:600;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;">0</span>
+            <span>观察</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-1" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">1</span>
+            <span>见习</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-2" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">2</span>
+            <span>正式</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-3" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">3</span>
+            <span>精英</span>
+          </a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;height:380px;">
+          <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;border-color:#9f9b93;">
+            <div style="padding:10px 16px;border-bottom:1px solid var(--clay-oat);font-size:11px;color:var(--clay-warm-silver);"><b>进入 · 可接</b></div>
+            <div style="flex:1;padding:18px 22px;font-size:13px;line-height:1.7;">
+              <div style="margin-bottom:14px;"><span class="label" style="color:var(--clay-warm-silver);">进入条件</span><br>任一维度红线触发；或新人见习期结束时维度 1/2/3 任一 &lt; 红线</div>
+              <div><span class="label" style="color:var(--clay-warm-silver);">可接项目</span><br><b>不可接</b> · 冻结状态 · N/A 派单优先级</div>
+            </div>
+          </div>
+          <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="padding:10px 16px;border-bottom:1px solid var(--clay-oat);font-size:11px;color:var(--clay-warm-silver);"><b>恢复路径</b> · 渐进信任解锁</div>
+            <div style="flex:1;padding:18px 22px;font-size:13px;line-height:1.7;">
+              <div style="margin-bottom:10px;"><b>Day 1</b> · 酒馆人工复核 + 重做试做任务 2.0</div>
+              <div style="margin-bottom:10px;"><b>Phase 2</b> · 考察期制度 — 完成酒馆专门发布的"恢复观察项目" → 回 L1</div>
+              <div style="margin-bottom:10px;color:var(--clay-warm-silver);">·  L0 不能直接回 L2 / L3，必须经 L1 重建</div>
+              <div style="color:var(--clay-warm-silver);">·  长尾项目<b>不能</b>用于洗白，仅 L1 / L2 可接</div>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:14px;font-size:13px;color:var(--clay-warm-charcoal);line-height:1.55;">NDA / 数据安全事故无论什么 Level 都直接 Level 0，且<b>不可申诉</b>。事实清晰、立即生效。</p>
+
+        <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§5.2 · L0</span></div>
+      </section>
+
+      <!-- Level 1 -->
+      <section data-step="1" id="level-1">
+        <div class="slide-header">
+          <span class="label">§5 · 等级体系</span>
+          <h2>4等级</h2>
+        </div>
+
+        <div class="stage-nav-row" style="display:flex;align-items:center;gap:8px;margin:12px 0 22px 0;font-size:12px;">
+          <a href="#level-0" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">0</span>
+            <span>观察</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-1" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--matcha-300);color:var(--matcha-800);font-weight:600;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;">1</span>
+            <span>见习</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-2" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">2</span>
+            <span>正式</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-3" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">3</span>
+            <span>精英</span>
+          </a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;height:380px;">
+          <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="padding:10px 16px;border-bottom:1px solid var(--clay-oat);font-size:11px;color:var(--clay-warm-silver);"><b>进入 · 可接 · 派单</b></div>
+            <div style="flex:1;padding:18px 22px;font-size:13px;line-height:1.7;">
+              <div style="margin-bottom:12px;"><span class="label" style="color:var(--clay-warm-silver);">进入</span><br>通过试做任务（默认入口）；或从 L0 恢复</div>
+              <div style="margin-bottom:12px;"><span class="label" style="color:var(--clay-warm-silver);">可接</span><br>基础 + 长尾标签项目<br><span style="color:var(--clay-warm-silver);">·  不能接紧急 / 精品</span></div>
+              <div><span class="label" style="color:var(--clay-warm-silver);">派单优先级</span><br><b>+0</b> · 列表默认排序位置</div>
+            </div>
+          </div>
+
+          <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;border-color:var(--lemon-700);">
+            <div style="padding:10px 16px;border-bottom:1px solid var(--clay-oat);font-size:11px;color:var(--lemon-800);"><b>见习保护期</b> · 前 3 单专属</div>
+            <div style="flex:1;padding:18px 22px;font-size:13px;line-height:1.65;">
+              <div style="margin-bottom:8px;"><b>R1</b> · 红线不自动触发 — 事件照常记录</div>
+              <div style="margin-bottom:8px;"><b>R2</b> · 第 4 单前由酒馆整体复评：≥2 单未通过 → L0</div>
+              <div style="margin-bottom:8px;"><b>R3</b> · 试做任务不抵正式单（防"刷高分直入 L2"）</div>
+              <div><b>R4</b> · 客户评分前 3 单入库不计入维度 4</div>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:14px;font-size:13px;color:var(--clay-warm-charcoal);line-height:1.55;"><b>升级条件</b> · 累计 3 单完成 + 维度 1 / 2 / 3 全部 ≥ 60 → L2</p>
+
+        <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§5.2 · §5.3 · L1</span></div>
+      </section>
+
+      <!-- Level 2 -->
+      <section data-step="2" id="level-2">
+        <div class="slide-header">
+          <span class="label">§5 · 等级体系</span>
+          <h2>4等级</h2>
+        </div>
+
+        <div class="stage-nav-row" style="display:flex;align-items:center;gap:8px;margin:12px 0 22px 0;font-size:12px;">
+          <a href="#level-0" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">0</span>
+            <span>观察</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-1" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">1</span>
+            <span>见习</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-2" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--matcha-300);color:var(--matcha-800);font-weight:600;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;">2</span>
+            <span>正式</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-3" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">3</span>
+            <span>精英</span>
+          </a>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;height:380px;">
+          <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="padding:10px 16px;border-bottom:1px solid var(--clay-oat);font-size:11px;color:var(--clay-warm-silver);"><b>进入 · 可接 · 派单</b></div>
+            <div style="flex:1;padding:18px 22px;font-size:13px;line-height:1.7;">
+              <div style="margin-bottom:12px;"><span class="label" style="color:var(--clay-warm-silver);">进入</span><br>从 L1 升级（累计 3 单 + 维度 1/2/3 ≥ 60）</div>
+              <div style="margin-bottom:12px;"><span class="label" style="color:var(--clay-warm-silver);">可接</span><br>基础 + 中阶无标签<br>带标签项目按 §6 维度门槛单独判</div>
+              <div><span class="label" style="color:var(--clay-warm-silver);">派单优先级</span><br><b>+1</b> · 列表靠前</div>
+            </div>
+          </div>
+
+          <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="padding:10px 16px;border-bottom:1px solid var(--clay-oat);font-size:11px;color:var(--clay-warm-silver);"><b>升降级触发</b></div>
+            <div style="flex:1;padding:18px 22px;font-size:13px;line-height:1.7;">
+              <div style="margin-bottom:14px;color:var(--matcha-800);"><span class="label" style="color:var(--matcha-800);">升 → L3</span><br><b>Phase 2 起</b> · 累计 10+ 单 + 4 维全 ≥ 80 + 近 30 天无违规</div>
+              <div style="color:#b91c1c;"><span class="label" style="color:#b91c1c;">降级触发</span><br>任一红线 → L0；<br>或维度 &lt; L2 进阶阈值<b>连续 30 天</b> → L1</div>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:14px;font-size:13px;color:var(--clay-warm-charcoal);line-height:1.55;">"维度连续 30 天 &lt; 阈值"给 OPC 时间恢复，但<b>不能无限期占着高级位置</b>。</p>
+
+        <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§5.2 · L2</span></div>
+      </section>
+
+      <!-- Level 3 -->
+      <section data-step="3" id="level-3">
+        <div class="slide-header">
+          <span class="label">§5 · 等级体系</span>
+          <h2>4等级</h2>
+        </div>
+
+        <div class="stage-nav-row" style="display:flex;align-items:center;gap:8px;margin:12px 0 22px 0;font-size:12px;">
+          <a href="#level-0" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">0</span>
+            <span>观察</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-1" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">1</span>
+            <span>见习</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-2" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:transparent;color:var(--clay-warm-charcoal);font-weight:500;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--clay-oat);color:var(--clay-warm-charcoal);font-size:11px;">2</span>
+            <span>正式</span>
+          </a>
+          <span style="color:var(--clay-warm-silver);">→</span>
+          <a href="#level-3" style="display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--matcha-300);color:var(--matcha-800);font-weight:600;;text-decoration:none;cursor:pointer;">
+            <span style="display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;">3</span>
+            <span>精英</span>
+          </a>
+          <span style="margin-left:auto;font-size:11px;color:var(--lemon-800);background:var(--lemon-400);padding:3px 10px;border-radius:999px;font-weight:600;">Phase 2 启用</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;height:380px;">
+          <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;border-color:var(--matcha-600);">
+            <div style="padding:10px 16px;border-bottom:1px solid var(--clay-oat);font-size:11px;color:var(--matcha-800);"><b>进入 · 可接 · 派单</b></div>
+            <div style="flex:1;padding:18px 22px;font-size:13px;line-height:1.7;">
+              <div style="margin-bottom:12px;"><span class="label" style="color:var(--clay-warm-silver);">进入</span><br>累计 10+ 单 + 4 维全部 ≥ 80 + 近 30 天无违规</div>
+              <div style="margin-bottom:12px;"><span class="label" style="color:var(--clay-warm-silver);">可接</span><br><b>全部池</b>（含精品）— 精品标签的维度门槛仍需单独满足</div>
+              <div><span class="label" style="color:var(--clay-warm-silver);">派单优先级</span><br><b>+2</b> · 列表最靠前</div>
+            </div>
+          </div>
+
+          <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+            <div style="padding:10px 16px;border-bottom:1px solid var(--clay-oat);font-size:11px;color:var(--clay-warm-silver);"><b>降级触发 · 防独占</b></div>
+            <div style="flex:1;padding:18px 22px;font-size:13px;line-height:1.7;">
+              <div style="margin-bottom:14px;color:#b91c1c;"><span class="label" style="color:#b91c1c;">降级</span><br>任一红线 → L0；<br>或维度 &lt; L3 进阶阈值<b>连续 30 天</b> → L2</div>
+              <div style="color:var(--clay-warm-silver);"><span class="label" style="color:var(--clay-warm-silver);">马太效应缓解</span><br>同一 L3 OPC 同时接精品项目 ≤ 2<br>每月预留 N 个精品给 L2 挑战池</div>
+            </div>
+          </div>
+        </div>
+
+        <p style="margin-top:14px;font-size:13px;color:var(--clay-warm-charcoal);line-height:1.55;"><b>Phase 3</b> 进一步按百分位细分 <b>3a (top 10%)</b> / <b>3b (top 20%)</b>。</p>
+
+        <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§5.2 · §9.1 · L3</span></div>
+      </section>
+
+    </section>
+
+    <!-- ============ 7 · 项目标签 ============ -->
+    <section id="pillar-3-labels">
+      <div class="slide-header">
+        <span class="label">§6 · 项目标签 (A 补丁)</span>
+        <h2>4 标签</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;margin-top:18px;">
+        <div class="clay-card" style="background:#ffffff;border-color:#9f9b93;padding:20px 22px;">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:#f8fafc;border:1px solid #e0e2e6;border-radius:10px;margin-bottom:12px;font-size:18px;font-weight:700;color:#55534e;">普</div>
+          <h3 style="font-size:18px;margin-bottom:6px;letter-spacing:-0.4px;">普通 (default)</h3>
+          <p style="font-size:12px;line-height:1.55;">未打其他标签的项目默认普通。<b>仅走 C 链</b>，不叠加 A 过滤。</p>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--clay-oat);">
+            <div style="font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;">门槛</div>
+            <div style="font-size:13px;color:var(--clay-black);margin-top:2px;">无</div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--clay-warm-silver);">启用 · Day 1</div>
+        </div>
+
+        <div class="clay-card" style="background:#ffffff;border-color:#f59e0b;padding:20px 22px;">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:#f59e0b;border-radius:10px;margin-bottom:12px;font-size:18px;font-weight:700;color:#78350f;">急</div>
+          <h3 style="font-size:18px;margin-bottom:6px;letter-spacing:-0.4px;">紧急</h3>
+          <p style="font-size:12px;line-height:1.55;">客户 SLA 紧、要快速响应。判据：客户要求 X &lt; 标准周期 70%。</p>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--clay-oat);">
+            <div style="font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;">维度门槛</div>
+            <div style="font-size:13px;color:var(--clay-black);margin-top:2px;font-weight:600;">时效 ≥ 85</div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--clay-warm-silver);">启用 · Day 1 · <b>A 补丁核心</b></div>
+        </div>
+
+        <div class="clay-card" style="background:#ffffff;border-color:#1b61c9;padding:20px 22px;">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:#1b61c9;border-radius:10px;margin-bottom:12px;font-size:18px;font-weight:700;color:#fff;">精</div>
+          <h3 style="font-size:18px;margin-bottom:6px;letter-spacing:-0.4px;">精品</h3>
+          <p style="font-size:12px;line-height:1.55;">头部品牌 / 大预算 / 客户明确要求高质量。</p>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--clay-oat);">
+            <div style="font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;">维度门槛</div>
+            <div style="font-size:13px;color:var(--clay-black);margin-top:2px;font-weight:600;">质量 ≥ 85 + 满意 ≥ 80</div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--clay-warm-silver);">启用 · <b>Phase 2</b>（待维度 4 入维）</div>
+        </div>
+
+        <div class="clay-card" style="background:#ffffff;border-color:#1b61c9;padding:20px 22px;">
+          <div style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;background:#1b61c9;border-radius:10px;margin-bottom:12px;font-size:18px;font-weight:700;color:#fff;">尾</div>
+          <h3 style="font-size:18px;margin-bottom:6px;letter-spacing:-0.4px;">长尾</h3>
+          <p style="font-size:12px;line-height:1.55;">客户要求宽松 / 项目规模小 / 允许试错。</p>
+          <div style="margin-top:12px;padding-top:10px;border-top:1px dashed var(--clay-oat);">
+            <div style="font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;">门槛</div>
+            <div style="font-size:13px;color:var(--clay-black);margin-top:2px;">仅 L1 / L2 可接<br><span style="color:#b91c1c;font-size:11px;">L0 恢复期不可接 (防洗白)</span></div>
+          </div>
+          <div style="margin-top:8px;font-size:11px;color:var(--clay-warm-silver);">启用 · Day 1</div>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;padding:18px 26px;background:#181d26;border-radius:16px;color:#fff;display:flex;align-items:center;gap:24px;">
+        <div style="font-size:24px;font-weight:600;color:#dbeafe;letter-spacing:-0.6px;">加要求不加权益</div>
+        <div style="flex:1;font-size:13px;color:#dbeafe;line-height:1.5;">标签<b>只能</b>让项目对部分 OPC 不可见，<b>不能</b>降低 Level 门槛让低 Level 但某维强的 OPC 接到原本接不到的单 — 一个项目可打多个标签，所有维度门槛同时满足才可见。</div>
+      </div>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§6 · §6.1</span></div>
+    </section>
+
+    <!-- ============ 8 · C + A 整体架构 ============ -->
+    <section id="architecture">
+      <div class="slide-header">
+        <span class="label">§3 · 整体架构</span>
+        <h2>C + A 组合机制 · 两条正交链路</h2>
+        <div style="margin-top:6px;font-size:13px;color:var(--clay-warm-charcoal);font-weight:500;letter-spacing:0.01em;">
+          <b style="color:var(--matcha-600);">C · Capability</b> <span style="color:var(--clay-warm-silver);">评价 OPC 的综合能力</span><span style="color:var(--clay-oat);margin:0 12px;">|</span><b style="color:var(--matcha-600);">A · Accessibility</b> <span style="color:var(--clay-warm-silver);">评定项目对 OPC 的可见性</span>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 1180 540" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:520px;" role="img">
+        <title>4 维度作为输入,先经 C 链产出基础可见池,再经 A 链定向过滤,汇入派单决策</title>
+        <defs>
+          <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+          </marker>
+        </defs>
+
+        <!-- Layer 1 · 4 维度 -->
+        <rect x="20" y="15" width="1140" height="86" rx="12" fill="#fff" stroke="#e0e2e6" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="36" y="36" font-size="11" font-weight="700" fill="#9f9b93" letter-spacing="1px">4 独立维度</text>
+
+        <g class="dim-box arch-fadable" id="dim-1">
+          <rect x="80" y="46" width="220" height="44" rx="12" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.5"/>
+          <text x="190" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#01418d">1 · 交付质量</text>
+        </g>
+        <g class="dim-box arch-fadable" id="dim-2">
+          <rect x="320" y="46" width="220" height="44" rx="12" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.5"/>
+          <text x="430" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#01418d">2 · 时效</text>
+        </g>
+        <g class="dim-box arch-fadable" id="dim-3">
+          <rect x="560" y="46" width="220" height="44" rx="12" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.5"/>
+          <text x="670" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#01418d">3 · 可靠性</text>
+        </g>
+        <g class="dim-box arch-fadable" id="dim-4">
+          <rect x="800" y="46" width="220" height="44" rx="12" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.5"/>
+          <text x="910" y="73" text-anchor="middle" font-size="14" font-weight="600" fill="#01418d">4 · 客户满意</text>
+        </g>
+
+        <!-- Single dim-container → A arrow (curved, exits dim layer's right edge mid-height) -->
+        <path id="arrow-dim-a" class="arch-fadable" d="M 1160 58 H 1175 V 244 H 1130 V 252" fill="none" stroke="#9f9b93" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arrA)"/>
+        <text x="1140" y="170" font-size="11" font-weight="600" fill="#9f9b93" class="arch-fadable">维度 → A</text>
+
+        <!-- Solid arrows: 交付质量 + 时效 → C -->
+        <line id="arrow-q-c" class="arch-fadable" x1="190" y1="91" x2="190" y2="121" stroke="#1b61c9" stroke-width="1.8" marker-end="url(#arrA)"/>
+        <line id="arrow-t-c" class="arch-fadable" x1="430" y1="91" x2="430" y2="121" stroke="#1b61c9" stroke-width="1.8" marker-end="url(#arrA)"/>
+        <text x="310" y="113" text-anchor="middle" font-size="11" font-weight="600" fill="#01418d" class="arch-fadable">维度 → C</text>
+
+        <!-- Layer 2 · C 链 (wrapped in #c-chain group for hover) -->
+        <g id="c-chain" class="arch-fadable">
+        <rect x="20" y="124" width="1140" height="110" rx="12" fill="#fff" stroke="#e0e2e6" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="36" y="145" font-size="11" font-weight="700" fill="#9f9b93" letter-spacing="1px">C 链 · 能力等级</text>
+        <text x="36" y="163" font-size="12" fill="#55534e">能力维度分数 + 累计单数,共同决定可见项目池</text>
+
+        <g>
+          <rect x="80" y="178" width="220" height="40" rx="10" fill="#fff" stroke="#9f9b93" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="190" y="203" text-anchor="middle" font-size="13" font-weight="600" fill="#9f9b93">Level 0 · 观察</text>
+        </g>
+        <g>
+          <rect x="320" y="178" width="220" height="40" rx="10" fill="#fff" stroke="#1b61c9" stroke-width="1.5"/>
+          <text x="430" y="203" text-anchor="middle" font-size="13" font-weight="600" fill="#01418d">Level 1 · 见习</text>
+        </g>
+        <g>
+          <rect x="560" y="178" width="220" height="40" rx="10" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.5"/>
+          <text x="670" y="203" text-anchor="middle" font-size="13" font-weight="600" fill="#01418d">Level 2 · 正式</text>
+        </g>
+        <g>
+          <rect x="800" y="178" width="220" height="40" rx="10" fill="#1b61c9" stroke="#01418d" stroke-width="1.5"/>
+          <text x="910" y="203" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Level 3 · 精英</text>
+        </g>
+
+        </g>
+
+        <!-- C → A arrow: labeled "基础可见池" -->
+        <line id="arrow-c-a" class="arch-fadable" x1="590" y1="234" x2="590" y2="252" stroke="#1b61c9" stroke-width="1.8" marker-end="url(#arrA)"/>
+        <text x="608" y="247" font-size="11" font-weight="600" fill="#01418d" class="arch-fadable">基础可见池</text>
+
+        <!-- Layer 3 · A 链 (wrapped in #a-chain group for hover) -->
+        <g id="a-chain" class="arch-fadable-noop">
+        <rect x="20" y="254" width="1140" height="160" rx="12" fill="#fff" stroke="#e0e2e6" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="36" y="275" font-size="11" font-weight="700" fill="#9f9b93" letter-spacing="1px">A 链 · 标签定向过滤</text>
+        <text x="36" y="293" font-size="12" fill="#55534e">特定维度分数,进一步过滤可见项目池</text>
+
+        <g class="arch-fadable" id="label-default">
+          <rect x="80" y="300" width="220" height="58" rx="10" fill="#fff" stroke="#e0e2e6" stroke-width="1.5"/>
+          <text x="100" y="322" font-size="14" font-weight="700" fill="#55534e">普通</text>
+          <text x="100" y="346" font-size="10" fill="#9f9b93">对谁可见: 全部 OPC (无门槛)</text>
+        </g>
+        <g class="arch-fadable" id="label-urgent">
+          <rect x="320" y="300" width="220" height="58" rx="10" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>
+          <text x="340" y="322" font-size="14" font-weight="700" fill="#78350f">紧急</text>
+          <text x="340" y="346" font-size="10" fill="#78350f">对谁可见: 时效 ≥ 85 的 OPC</text>
+        </g>
+        <g class="arch-fadable" id="label-premium">
+          <rect x="560" y="300" width="220" height="58" rx="10" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.5"/>
+          <text x="580" y="322" font-size="14" font-weight="700" fill="#01418d">精品</text>
+          <text x="580" y="346" font-size="10" fill="#01418d">对谁可见: 质量 ≥ 85 + 满意 ≥ 80 的 OPC</text>
+        </g>
+        <g class="arch-fadable" id="label-tail">
+          <rect x="800" y="300" width="220" height="58" rx="10" fill="#fff" stroke="#9f9b93" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <text x="820" y="322" font-size="14" font-weight="700" fill="#55534e">长尾</text>
+          <text x="820" y="346" font-size="10" fill="#55534e">对谁可见: 仅 L1 / L2 的 OPC</text>
+        </g>
+
+        <text x="36" y="383" font-size="12" fill="#55534e">·  不影响未打标签项目</text>
+        <text x="36" y="401" font-size="12" fill="#55534e">·  多标签 → 所有维度门槛同时满足</text>
+        </g>
+
+        <!-- A → 派单决策 -->
+        <line class="arch-fadable" x1="590" y1="416" x2="590" y2="436" stroke="#1b61c9" stroke-width="1.8" marker-end="url(#arrA)"/>
+
+        <!-- Layer 4 · 派单决策合成 -->
+        <g class="arch-fadable">
+        <rect x="20" y="438" width="1140" height="80" rx="12" fill="#181d26" stroke="#181d26" stroke-width="1"/>
+        <text x="36" y="458" font-size="11" font-weight="700" fill="#dbeafe" letter-spacing="1px">派单决策合成</text>
+        <text x="590" y="488" text-anchor="middle" font-size="22" font-weight="600" fill="#fff" letter-spacing="-0.4">每个 OPC 可见的项目列表</text>
+        </g>
+      </svg>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§3.1</span></div>
+    </section>
+
+    <!-- ============ 9 · 派单决策 walkthrough ============ -->
+    <section id="pillar-4-walkthrough" data-background-color="#fafdff">
+      <div class="slide-header">
+        <span class="label">§7 · 派单决策算法</span>
+        <h2>示例 · 三个 OPC 看同一个项目</h2>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;flex-wrap:wrap;">
+        <span class="label" style="color:var(--matcha-800);margin-right:4px;">项目 P1 · 标签</span>
+        <span class="tag lemon">紧急</span>
+        <span class="tag matcha">精品</span>
+        <span style="color:var(--clay-warm-silver);margin-left:8px;">Step 1 Level 过滤 (C 主干) → Step 2 Label 门槛 (A 补丁) → Step 3 列表排序</span>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:11px;flex-wrap:wrap;color:var(--clay-warm-silver);">
+        <span class="label" style="color:var(--matcha-800);margin-right:4px;">列表位置</span>
+        <span>由 Level 派单优先级决定 ·</span>
+        <span class="tag matcha" style="font-weight:600;">头 = L3 (+2)</span>
+        <span class="tag" style="background:#fafdff;color:var(--matcha-800);border-color:var(--matcha-600);font-weight:600;">次 = L2 (+1)</span>
+        <span>· L1 = 默认 +0</span>
+      </div>
+
+      <div class="clay-card" style="padding:0;overflow:hidden;">
+        <div style="display:grid;grid-template-columns:80px 80px 80px 80px 80px 1fr 1fr 110px;background:var(--clay-oat-light);border-bottom:1px solid var(--clay-oat);font-size:10px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">
+          <div style="padding:12px 14px;">OPC</div>
+          <div style="padding:12px 8px;border-left:1px solid var(--clay-oat);text-align:center;">Level</div>
+          <div style="padding:12px 8px;border-left:1px solid var(--clay-oat);text-align:center;">质量</div>
+          <div style="padding:12px 8px;border-left:1px solid var(--clay-oat);text-align:center;">时效</div>
+          <div style="padding:12px 8px;border-left:1px solid var(--clay-oat);text-align:center;">满意</div>
+          <div style="padding:12px 14px;border-left:1px solid var(--clay-oat);">紧急 (时效 ≥85)</div>
+          <div style="padding:12px 14px;border-left:1px solid var(--clay-oat);">精品 (质 ≥85 · 满 ≥80)</div>
+          <div style="padding:12px 14px;border-left:1px solid var(--clay-oat);background:var(--matcha-300);color:var(--matcha-800);">结果</div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:80px 80px 80px 80px 80px 1fr 1fr 110px;border-bottom:1px solid var(--clay-oat);font-size:13px;font-variant-numeric:tabular-nums;">
+          <div style="padding:14px 14px;font-weight:600;color:var(--clay-black);">A</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;font-weight:600;">3</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">90</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">95</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">4.5★</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);color:var(--matcha-600);">✓ 95</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);color:var(--matcha-600);">✓ 90 / 90</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);background:#fafdff;"><span class="tag matcha" style="font-weight:600;">可见 · 头</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:80px 80px 80px 80px 80px 1fr 1fr 110px;border-bottom:1px solid var(--clay-oat);font-size:13px;font-variant-numeric:tabular-nums;">
+          <div style="padding:14px 14px;font-weight:600;color:var(--clay-black);">B</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;font-weight:600;">3</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">92</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">75</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">4.3★</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);color:#b91c1c;font-weight:600;">✗ 75</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);color:var(--clay-warm-silver);">— (前一步已挡)</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);background:#fff5f5;"><span class="tag pomegranate" style="font-weight:600;">不可见</span></div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:80px 80px 80px 80px 80px 1fr 1fr 110px;font-size:13px;font-variant-numeric:tabular-nums;">
+          <div style="padding:14px 14px;font-weight:600;color:var(--clay-black);">C</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;font-weight:600;">2</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">85</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">90</div>
+          <div style="padding:14px 8px;border-left:1px solid var(--clay-oat);text-align:center;">4.1★</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);color:var(--matcha-600);">✓ 90</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);color:var(--matcha-600);">✓ 85 / 82</div>
+          <div style="padding:14px 14px;border-left:1px solid var(--clay-oat);background:#fafdff;"><span class="tag matcha" style="font-weight:600;">可见 · 次</span></div>
+        </div>
+      </div>
+
+      <div style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;">
+        <div class="clay-card-dashed" style="padding:14px 18px;font-size:12px;line-height:1.55;color:var(--clay-warm-charcoal);border-color:var(--matcha-600);">
+          <span class="label" style="color:var(--matcha-800);">A · 列表「头」</span><br>
+          Level 3 → 派单优先级 <b>+2</b>，可见 OPC 中列表最靠前。各维度都通过门槛。<br>
+          <span style="color:var(--matcha-800);font-weight:600;">A 与 C 同时申请同一项目 → A 优先认领</span> (+2 &gt; +1)。
+        </div>
+        <div class="clay-card-dashed" style="padding:14px 18px;font-size:12px;line-height:1.55;color:var(--clay-warm-charcoal);">
+          <span class="label" style="color:#b91c1c;">B · 不可见</span><br>
+          Level 3 老手，但时效 75 卡在紧急门槛之外 → 紧急项目接不到。
+        </div>
+        <div class="clay-card-dashed" style="padding:14px 18px;font-size:12px;line-height:1.55;color:var(--clay-warm-charcoal);">
+          <span class="label" style="color:var(--matcha-800);">C · 列表「次」</span><br>
+          Level 2 → 派单优先级 <b>+1</b>，列表位列 A 之后。各维均衡过门槛。
+        </div>
+      </div>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§7.2</span></div>
+    </section>
+
+    <!-- ============ 10 · 章 II · 补充机制 (chapter break) ============ -->
+    <section class="section-matcha" data-background-color="#181d26" id="chapter-supplementary">
+      <div style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;height:100%;padding:0 56px;">
+        <span class="label" style="color:var(--matcha-300);">章 II · SUPPLEMENTARY</span>
+        <h2 style="font-size:56px;letter-spacing:-2px;line-height:1;margin:14px 0 30px 0;color:#fff;">补充机制</h2>
+        <div style="display:flex;flex-direction:column;gap:14px;font-size:22px;line-height:1.3;color:var(--matcha-300);max-width:980px;">
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">01</span><span>新人保护 + 申诉治理 · 让"信任易失难建"不变成"动辄失业"</span></div>
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">02</span><span>OPC 面板 · 我的信用</span></div>
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">03</span><span>分阶段启用路线图 · Day 1 → P2 → P3</span></div>
+          <div style="display:flex;align-items:baseline;gap:18px;"><span style="color:var(--matcha-300);opacity:0.5;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:1px;flex-shrink:0;">04</span><span>已识别 6 类风险 · Day 1 必交付 5 项埋点</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 11 · 见习保护 + 申诉治理 ============ -->
+    <section id="onboarding-and-appeals">
+      <div class="slide-header">
+        <span class="label">§5.3 · §5.4 · §8.4</span>
+        <h2>新人保护 + 申诉治理 · 让"信任易失难建"不变成"动辄失业"</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;">
+
+        <div class="clay-card" style="padding:0;overflow:hidden;border-color:var(--lemon-700);">
+          <div style="padding:14px 20px;background:var(--lemon-400);border-bottom:1px solid var(--lemon-700);">
+            <div style="font-size:11px;color:var(--lemon-800);font-weight:600;letter-spacing:1px;text-transform:uppercase;">见习保护期</div>
+            <div style="font-size:18px;font-weight:600;color:var(--lemon-800);margin-top:2px;">Level 1 专属 · 前 3 单</div>
+          </div>
+          <div style="padding:18px 20px;font-size:13px;line-height:1.7;">
+            <div style="margin-bottom:10px;"><b>R1</b> · 红线不自动触发，事件照常记录</div>
+            <div style="margin-bottom:10px;"><b>R2</b> · 第 4 单前由酒馆整体复评（≥2 单未通过 → L0）</div>
+            <div style="margin-bottom:10px;"><b>R3</b> · 试做任务不抵正式单，<span style="color:var(--clay-warm-silver);">不能"刷高分直入 L2"</span></div>
+            <div><b>R4</b> · 客户评分前 3 单不计入维度 4，<span style="color:var(--clay-warm-silver);">新人对品牌理解尚浅</span></div>
+          </div>
+        </div>
+
+        <div class="clay-card" style="padding:0;overflow:hidden;">
+          <div style="padding:14px 20px;background:var(--matcha-300);border-bottom:1px solid var(--matcha-600);">
+            <div style="font-size:11px;color:var(--matcha-800);font-weight:600;letter-spacing:1px;text-transform:uppercase;">申诉治理</div>
+            <div style="font-size:18px;font-weight:600;color:var(--matcha-800);margin-top:2px;">7 天提交 · 3 工作日复核</div>
+          </div>
+          <div style="padding:18px 20px;font-size:13px;line-height:1.7;">
+            <div style="margin-bottom:8px;"><span class="tag matcha" style="font-size:10px;">可申诉</span> 客户评分 / 违规认定 / 超时事件</div>
+            <div style="margin-bottom:14px;"><span class="tag pomegranate" style="font-size:10px;">不可申诉</span> NDA 与数据安全事故 / OPC 自认弃单</div>
+            <div style="padding-top:10px;border-top:1px dashed var(--clay-oat);font-size:12px;color:var(--clay-warm-silver);">
+              <b style="color:var(--clay-warm-charcoal);">反恶意申诉</b><br>
+              · 30 天内申诉 &gt; 5 → 酒馆面板"高申诉率"提示<br>
+              · 同事件重复申诉直接驳回<br>
+              · 申诉成功率 &lt; 30% → 后续优先级降低
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div style="margin-top:22px;padding:16px 24px;background:#fafdff;border:1px solid var(--matcha-300);border-radius:12px;font-size:13px;color:var(--clay-warm-charcoal);line-height:1.55;">
+        <span class="label" style="color:var(--matcha-800);">恢复路径设计原则</span>
+        <span style="margin-left:10px;">渐进信任解锁 · L0 不能直接回 L2/L3，必须经 L1 重建 · 累计单数保留，但维度窗口从恢复日重置 · 长尾不能用于洗白</span>
+      </div>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§5.3 · §5.4 · §8.4</span></div>
+    </section>
+
+    <!-- ============ 12 · OPC 面板 ============ -->
+    <section id="opc-dashboard">
+      <div class="slide-header">
+        <span class="label">§8.1 · 可观测性 · 用户感知</span>
+        <h2>OPC 面板 · 我的信用</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;height:440px;">
+
+        <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="padding:14px 18px;border-bottom:1px solid var(--clay-oat);">
+            <div style="font-size:11px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">当前等级</div>
+            <div style="font-size:24px;font-weight:600;color:var(--matcha-800);letter-spacing:-0.5px;margin-top:4px;">正式 · Level 2</div>
+          </div>
+          <div style="flex:1;padding:18px 20px;display:flex;flex-direction:column;gap:14px;">
+            <div>
+              <div style="font-size:11px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">进阶进度 → L3</div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;">
+                <span style="color:var(--clay-warm-charcoal);">累计单数</span>
+                <span style="font-weight:600;font-variant-numeric:tabular-nums;">10 / 10 ✓</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-top:6px;">
+                <span style="color:var(--clay-warm-charcoal);">4 维全 ≥ 80</span>
+                <span style="font-weight:600;color:#b45309;font-variant-numeric:tabular-nums;">未达</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-top:6px;">
+                <span style="color:var(--clay-warm-charcoal);">近 30 天无违规</span>
+                <span style="font-weight:600;font-variant-numeric:tabular-nums;">✓</span>
+              </div>
+            </div>
+            <div style="padding:12px;background:#fff7ed;border-radius:10px;border:1px solid #fed7aa;font-size:12px;color:var(--lemon-800);line-height:1.55;">
+              <b>距 L3 还差</b><br>客户满意 78 → 需 ≥ 84
+            </div>
+          </div>
+        </div>
+
+        <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="padding:14px 18px;border-bottom:1px solid var(--clay-oat);">
+            <div style="font-size:11px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">4 维分数 · 30 天滚动</div>
+          </div>
+          <div style="flex:1;padding:20px 22px;display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:12px;">
+                <span style="color:var(--clay-warm-charcoal);font-weight:500;">交付质量</span>
+                <span><span style="font-weight:600;font-variant-numeric:tabular-nums;font-size:14px;">85</span> <span class="tag matcha" style="font-size:10px;padding:2px 8px;margin-left:6px;">正常</span></span>
+              </div>
+              <div style="height:8px;background:var(--clay-oat-light);border-radius:4px;overflow:hidden;">
+                <div style="width:85%;height:100%;background:var(--matcha-600);"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:12px;">
+                <span style="color:var(--clay-warm-charcoal);font-weight:500;">时效</span>
+                <span><span style="font-weight:600;font-variant-numeric:tabular-nums;font-size:14px;">72</span> <span class="tag lemon" style="font-size:10px;padding:2px 8px;margin-left:6px;">注意 · 距紧急 13</span></span>
+              </div>
+              <div style="height:8px;background:var(--clay-oat-light);border-radius:4px;overflow:hidden;">
+                <div style="width:72%;height:100%;background:var(--lemon-500);"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:12px;">
+                <span style="color:var(--clay-warm-charcoal);font-weight:500;">可靠性</span>
+                <span><span style="font-weight:600;font-variant-numeric:tabular-nums;font-size:14px;">92</span> <span class="tag matcha" style="font-size:10px;padding:2px 8px;margin-left:6px;">正常</span></span>
+              </div>
+              <div style="height:8px;background:var(--clay-oat-light);border-radius:4px;overflow:hidden;">
+                <div style="width:92%;height:100%;background:var(--matcha-600);"></div>
+              </div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;font-size:12px;">
+                <span style="color:var(--clay-warm-charcoal);font-weight:500;">客户满意</span>
+                <span><span style="font-weight:600;font-variant-numeric:tabular-nums;font-size:14px;">78</span> <span class="tag lemon" style="font-size:10px;padding:2px 8px;margin-left:6px;">注意 · 距 L3 差 6</span></span>
+              </div>
+              <div style="height:8px;background:var(--clay-oat-light);border-radius:4px;overflow:hidden;">
+                <div style="width:78%;height:100%;background:var(--lemon-500);"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="clay-card" style="padding:0;display:flex;flex-direction:column;overflow:hidden;">
+          <div style="padding:14px 18px;border-bottom:1px solid var(--clay-oat);">
+            <div style="font-size:11px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">最近事件 · 7 天</div>
+          </div>
+          <div style="flex:1;padding:16px 18px;display:flex;flex-direction:column;gap:12px;font-size:12px;">
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--matcha-600);margin-top:6px;"></span>
+              <div style="flex:1;line-height:1.45;">
+                <div style="color:var(--clay-warm-charcoal);"><b>+质量</b> · 项目 A 一次验收过</div>
+                <div class="mono" style="color:var(--clay-warm-silver);margin-top:2px;">2026-04-18</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--lemon-500);margin-top:6px;"></span>
+              <div style="flex:1;line-height:1.45;">
+                <div style="color:var(--clay-warm-charcoal);"><b>−时效 −5</b> · 项目 B 方向稿晚 2 天</div>
+                <div class="mono" style="color:var(--clay-warm-silver);margin-top:2px;">2026-04-20</div>
+                <div style="margin-top:4px;"><span style="color:var(--matcha-600);text-decoration:underline;cursor:pointer;font-size:11px;">申诉</span></div>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="flex-shrink:0;width:6px;height:6px;border-radius:50%;background:var(--matcha-600);margin-top:6px;"></span>
+              <div style="flex:1;line-height:1.45;">
+                <div style="color:var(--clay-warm-charcoal);"><b>+满意</b> · 客户 4★ 项目 A</div>
+                <div class="mono" style="color:var(--clay-warm-silver);margin-top:2px;">2026-04-21</div>
+              </div>
+            </div>
+            <div style="margin-top:auto;padding-top:10px;border-top:1px dashed var(--clay-oat);font-size:11px;color:var(--clay-warm-silver);">
+              查看完整事件流 →
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§8.1</span></div>
+    </section>
+
+    <!-- ============ 13 · 分阶段路线图 ============ -->
+    <section id="phased-rollout">
+      <div class="slide-header">
+        <span class="label">§3.3 · §4.6 · §5.5 · §6.5 · §7.3</span>
+        <h2>分阶段启用路线图 · Day 1 → P2 → P3</h2>
+      </div>
+
+      <svg viewBox="0 0 1180 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-height:460px;" role="img">
+        <title>4 个模块在 Day 1 / Phase 2 / Phase 3 三阶段的启用进度</title>
+
+        <line x1="200" y1="40" x2="1140" y2="40" stroke="#e0e2e6" stroke-width="1"/>
+        <g font-size="11" fill="#9f9b93" font-weight="600" letter-spacing="1px">
+          <text x="357" y="32" text-anchor="middle">DAY 1 · 0–30 OPC</text>
+          <text x="670" y="32" text-anchor="middle">PHASE 2 · 30–100 OPC</text>
+          <text x="983" y="32" text-anchor="middle">PHASE 3 · 100+ OPC</text>
+        </g>
+
+        <line x1="513" y1="50" x2="513" y2="430" stroke="#e0e2e6" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="826" y1="50" x2="826" y2="430" stroke="#e0e2e6" stroke-width="1" stroke-dasharray="3 3"/>
+
+        <line x1="200" y1="20" x2="200" y2="430" stroke="#1b61c9" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="200" y="14" text-anchor="middle" font-size="11" fill="#1b61c9" font-weight="700">START</text>
+
+        <!-- 维度 -->
+        <g>
+          <text x="40" y="100" font-size="13" font-weight="600" fill="#181d26">维度</text>
+          <text x="40" y="116" font-size="10" fill="#9f9b93">独立评分</text>
+
+          <rect x="200" y="80" width="313" height="34" rx="6" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.2"/>
+          <text x="356" y="101" text-anchor="middle" font-size="11" fill="#01418d" font-weight="600">维度 1/2/3 正式计入 · 维度 4 收 baseline</text>
+
+          <rect x="513" y="80" width="313" height="34" rx="6" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.2"/>
+          <text x="670" y="101" text-anchor="middle" font-size="11" fill="#01418d" font-weight="600">维度 4 入维度 + baseline 校准阈值</text>
+
+          <rect x="826" y="80" width="314" height="34" rx="6" fill="#fff" stroke="#1b61c9" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="983" y="101" text-anchor="middle" font-size="11" fill="#1b61c9" font-weight="600">滚动百分位 · 维度间动态权重</text>
+        </g>
+
+        <!-- 等级 -->
+        <g>
+          <text x="40" y="180" font-size="13" font-weight="600" fill="#181d26">等级</text>
+          <text x="40" y="196" font-size="10" fill="#9f9b93">C 主干</text>
+
+          <rect x="200" y="160" width="313" height="34" rx="6" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.2"/>
+          <text x="356" y="181" text-anchor="middle" font-size="11" fill="#01418d" font-weight="600">L 0 / 1 / 2 启用 · 见习保护期全量</text>
+
+          <rect x="513" y="160" width="313" height="34" rx="6" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.2"/>
+          <text x="670" y="181" text-anchor="middle" font-size="11" fill="#01418d" font-weight="600">+ L3 启用 · L0 考察期恢复</text>
+
+          <rect x="826" y="160" width="314" height="34" rx="6" fill="#fff" stroke="#1b61c9" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="983" y="181" text-anchor="middle" font-size="11" fill="#1b61c9" font-weight="600">L3 内部细分 3a / 3b · 红线两级</text>
+        </g>
+
+        <!-- 标签 -->
+        <g>
+          <text x="40" y="260" font-size="13" font-weight="600" fill="#181d26">标签</text>
+          <text x="40" y="276" font-size="10" fill="#9f9b93">A 补丁</text>
+
+          <rect x="200" y="240" width="313" height="34" rx="6" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.2"/>
+          <text x="356" y="261" text-anchor="middle" font-size="11" fill="#01418d" font-weight="600">普通 · 紧急 · 长尾</text>
+
+          <rect x="513" y="240" width="313" height="34" rx="6" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.2"/>
+          <text x="670" y="261" text-anchor="middle" font-size="11" fill="#01418d" font-weight="600">+ 精品标签</text>
+
+          <rect x="826" y="240" width="314" height="34" rx="6" fill="#fff" stroke="#1b61c9" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="983" y="261" text-anchor="middle" font-size="11" fill="#1b61c9" font-weight="600">门槛改滚动百分位 (精品 = 质量 top 30%)</text>
+        </g>
+
+        <!-- 派单 -->
+        <g>
+          <text x="40" y="340" font-size="13" font-weight="600" fill="#181d26">派单</text>
+          <text x="40" y="356" font-size="10" fill="#9f9b93">合成决策</text>
+
+          <rect x="200" y="320" width="313" height="34" rx="6" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.2"/>
+          <text x="356" y="341" text-anchor="middle" font-size="11" fill="#01418d" font-weight="600">Step 1 + Step 2 + 按 Level 排序</text>
+
+          <rect x="513" y="320" width="313" height="34" rx="6" fill="#dbeafe" stroke="#1b61c9" stroke-width="1.2"/>
+          <text x="670" y="341" text-anchor="middle" font-size="11" fill="#01418d" font-weight="600">+ 精品标签进过滤链</text>
+
+          <rect x="826" y="320" width="314" height="34" rx="6" fill="#fff" stroke="#1b61c9" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="983" y="341" text-anchor="middle" font-size="11" fill="#1b61c9" font-weight="600">"Level × 维度匹配度" 二维得分</text>
+        </g>
+
+        <!-- Calibration callout -->
+        <g>
+          <rect x="200" y="395" width="313" height="34" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.2"/>
+          <text x="356" y="416" text-anchor="middle" font-size="11" fill="#78350f" font-weight="600">前 10 个项目 · calibration 期 · 阈值仅提示不强制</text>
+        </g>
+      </svg>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§9.3 calibration</span></div>
+    </section>
+
+    <!-- ============ 14 · 风险 + Day 1 必交付 (closing) ============ -->
+    <section id="closing">
+      <div class="slide-header">
+        <span class="label">§9 · 风险与缓解 · §A.2 · 数据采集</span>
+        <h2>已识别 6 类风险 · Day 1 必交付 5 项埋点</h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:18px;">
+
+        <div class="clay-card" style="padding:0;overflow:hidden;">
+          <div style="padding:14px 20px;background:var(--clay-oat-light);border-bottom:1px solid var(--clay-oat);">
+            <div style="font-size:11px;color:var(--clay-warm-silver);font-weight:600;letter-spacing:1px;text-transform:uppercase;">风险 · 缓解</div>
+          </div>
+          <div style="padding:0;">
+            <div style="display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--clay-oat);">
+              <div style="padding:11px 18px;font-size:13px;font-weight:600;color:var(--clay-black);">马太效应</div>
+              <div style="padding:11px 18px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">L3 同时接精品 ≤ 2 · 每月预留 N 单挑战池 · L3 占比 &gt;20% 触发阈值上调</div>
+            </div>
+            <div style="display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--clay-oat);">
+              <div style="padding:11px 18px;font-size:13px;font-weight:600;color:var(--clay-black);">客评滥用残余</div>
+              <div style="padding:11px 18px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">维度 4 权重最低 (~20%) · 永远不作为红线 · 半年复盘"申诉失败率 &gt;70% 客户"权重减半</div>
+            </div>
+            <div style="display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--clay-oat);">
+              <div style="padding:11px 18px;font-size:13px;font-weight:600;color:var(--clay-black);">阈值冷启动</div>
+              <div style="padding:11px 18px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">前 10 单 calibration 期阈值仅提示不强制 · baseline + σ 重算 · 每季度刷新</div>
+            </div>
+            <div style="display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--clay-oat);">
+              <div style="padding:11px 18px;font-size:13px;font-weight:600;color:var(--clay-black);">酒馆 Overhead</div>
+              <div style="padding:11px 18px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">Day 1 ≈15 复核/月 单人可应对 · P2 扩人 / AI 初审 · P3 AI 自动 + 人工边界</div>
+            </div>
+            <div style="display:grid;grid-template-columns:130px 1fr;border-bottom:1px solid var(--clay-oat);">
+              <div style="padding:11px 18px;font-size:13px;font-weight:600;color:var(--clay-black);">数据采集依赖</div>
+              <div style="padding:11px 18px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">附录 A.2 数据依赖表 · 启动前埋点校验 · 未埋点先手工录入</div>
+            </div>
+            <div style="display:grid;grid-template-columns:130px 1fr;">
+              <div style="padding:11px 18px;font-size:13px;font-weight:600;color:var(--clay-black);">报酬兼容</div>
+              <div style="padding:11px 18px;border-left:1px solid var(--clay-oat);font-size:12px;color:var(--clay-warm-charcoal);line-height:1.5;">Level 仅影响"能接什么" · 同项目报酬一致 · "L3 报酬倍率"留 P2 评审</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="clay-card" style="padding:0;overflow:hidden;background:#fafdff;border-color:var(--matcha-600);">
+          <div style="padding:14px 20px;background:var(--matcha-300);border-bottom:1px solid var(--matcha-600);">
+            <div style="font-size:11px;color:var(--matcha-800);font-weight:600;letter-spacing:1px;text-transform:uppercase;">Day 1 必交付</div>
+            <div style="font-size:18px;font-weight:600;color:var(--matcha-800);margin-top:2px;">5 项埋点 / 功能</div>
+          </div>
+          <div style="padding:18px 22px;font-size:13px;line-height:1.7;">
+            <div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;">
+              <span style="flex-shrink:0;display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;font-weight:600;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;">1</span>
+              <span>认领 → 首次编辑 时间戳 <span style="color:var(--clay-warm-silver);font-size:11px;">(维度 2)</span></span>
+            </div>
+            <div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;">
+              <span style="flex-shrink:0;display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;font-weight:600;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;">2</span>
+              <span>弃单事件记录 <span style="color:var(--clay-warm-silver);font-size:11px;">(维度 3)</span></span>
+            </div>
+            <div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;">
+              <span style="flex-shrink:0;display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;font-weight:600;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;">3</span>
+              <span>违规事件手工录入接口 <span style="color:var(--clay-warm-silver);font-size:11px;">(维度 3 · 低频)</span></span>
+            </div>
+            <div style="display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;">
+              <span style="flex-shrink:0;display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;font-weight:600;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;">4</span>
+              <span>客户星级评分 UI + 存储 <span style="color:var(--clay-warm-silver);font-size:11px;">(维度 4 · Day 1 仅收集)</span></span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:flex-start;">
+              <span style="flex-shrink:0;display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--matcha-600);color:#fff;font-size:11px;font-weight:600;align-items:center;justify-content:center;font-variant-numeric:tabular-nums;">5</span>
+              <span>Level 变更日志表 <span style="color:var(--clay-warm-silver);font-size:11px;">(全系统)</span></span>
+            </div>
+
+            <div style="margin-top:18px;padding-top:14px;border-top:1px dashed var(--clay-oat);font-size:11px;color:var(--clay-warm-silver);line-height:1.5;">
+              缺任一则该维度数据不准。<br>
+              详见 <span class="mono">docs/opc-credit-system-design.md §A.2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-footer"><span>Tavern · OPC Credit System · 2026</span><span class="mono">§9 · §A.2</span></div>
+    </section>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.6.1/reveal.min.js"></script>
+<script>
+  (function(){
+    var urlParams = new URLSearchParams(window.location.search);
+    var isPrintMode = urlParams.has('print-pdf') ||
+                      window.location.search.indexOf('print-pdf') !== -1;
+
+    Reveal.initialize({
+      hash: true,
+      slideNumber: 'c/t',
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      controls: true,
+      progress: true,
+      transition: 'fade',
+      pdfMaxPagesPerSlide: 1
+    }).then(function(){
+      if (isPrintMode) {
+        setTimeout(function(){ window.print(); }, 1200);
+      }
+    });
+  })();
+</script>
+
+<script>
+  // Architecture slide · spotlight hover interactivity
+  // Hover any "trigger" element (C 链, or one of the 4 A labels) →
+  //   fade everything in the SVG except the spotlit set.
+  (function(){
+    var arch = document.getElementById('architecture');
+    if (!arch) return;
+
+    var byId = function(id){ return document.getElementById(id); };
+    var cChain = byId('c-chain');
+
+    // Spotlight maps: hover-target → array of element ids to keep bright (incl. trigger itself)
+    var spotMap = {
+      'c-chain':       ['c-chain', 'dim-1', 'dim-2', 'arrow-q-c', 'arrow-t-c'],
+      'label-default': ['label-default'],
+      'label-urgent':  ['label-urgent', 'dim-2', 'arrow-dim-a'],
+      'label-premium': ['label-premium', 'dim-1', 'dim-4', 'arrow-dim-a'],
+      'label-tail':    ['label-tail', 'c-chain', 'arrow-c-a']
+    };
+
+    function spotlight(triggerId) {
+      arch.dataset.spotlight = 'on';
+      // Clear previous spotlit
+      var prev = arch.querySelectorAll('.arch-spotlight');
+      for (var i = 0; i < prev.length; i++) prev[i].classList.remove('arch-spotlight');
+      // Apply new
+      var ids = spotMap[triggerId] || [];
+      for (var j = 0; j < ids.length; j++) {
+        var el = byId(ids[j]);
+        if (el) el.classList.add('arch-spotlight');
+      }
+    }
+
+    function clearSpot() {
+      arch.dataset.spotlight = '';
+      var prev = arch.querySelectorAll('.arch-spotlight');
+      for (var i = 0; i < prev.length; i++) prev[i].classList.remove('arch-spotlight');
+    }
+
+    Object.keys(spotMap).forEach(function(triggerId){
+      var el = byId(triggerId);
+      if (!el) return;
+      el.addEventListener('mouseenter', function(){ spotlight(triggerId); });
+      el.addEventListener('mouseleave', clearSpot);
+    });
+  })();
+</script>
+
+</body>
+</html>
